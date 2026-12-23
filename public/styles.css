@@ -1,0 +1,47 @@
+:root{--teal:#0f766e;--teal-dark:#115e59;--ink:#12211f;--muted:#5b6b68;--bg:#f4f7f6;--card:#fff;--line:#dbe5e2;--amber:#b45309;--red:#b91c1c;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.appbar{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.appbar h1{font-size:20px;margin:0}.appbar p{margin:2px 0 0;font-size:12px;opacity:.9}
+.role-toggle{display:flex;background:rgba(255,255,255,.18);border-radius:999px;padding:3px}
+.role-toggle button{border:0;background:transparent;color:#fff;padding:7px 14px;border-radius:999px;font-weight:600;cursor:pointer}
+.role-toggle button.active{background:#fff;color:var(--teal-dark)}
+.banner{background:#fef3c7;color:#92400e;padding:9px 16px;font-size:13px;text-align:center}
+main{max-width:880px;margin:0 auto;padding:16px 14px 40px}
+.searchbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.range{font-size:13px;color:var(--muted)}.range output{font-weight:700;color:var(--ink)}
+.cards{display:grid;gap:12px;margin-top:12px}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;width:100%}
+button.card{cursor:pointer}button.card:hover{border-color:var(--teal)}
+.card h3{margin:0 0 2px;font-size:17px}.muted{color:var(--muted);font-size:13px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#e6f4f1;color:var(--teal-dark)}
+.badge.warn{background:#fef3c7;color:var(--amber)}
+.price{font-weight:800;color:var(--teal-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;text-align:left}
+.chip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chip small{display:block;opacity:.85}
+h2{font-size:16px;margin:22px 0 4px}
+form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.primary{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:800;cursor:pointer}
+.primary:disabled{background:#9db8b4;cursor:not-allowed}
+.linkbtn{background:none;border:0;color:var(--teal-dark);font:inherit;font-weight:700;cursor:pointer;padding:6px 0}
+.status{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:#e6f4f1;color:var(--teal-dark)}
+.status.cancelled,.status.no-show{background:#fee2e2;color:var(--red)}
+.status.completed{background:#dcfce7;color:var(--green)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.actions button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer}
+.actions button.danger{color:var(--red);border-color:#fecaca}
+.thread{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;display:grid;gap:8px}
+.msg{max-width:85%;padding:9px 12px;border-radius:14px;background:#eef4f3;font-size:14px}
+.msg.me{justify-self:end;background:#d7efe9}
+.msgform{display:flex;gap:8px;border:0;padding:0;background:none}
+.msgform input{flex:1}.msgform button{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer}
+.stars button{background:none;border:0;font-size:26px;cursor:pointer;color:#cbd5e1;padding:2px}
+.stars button.on{color:#f59e0b}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 16px 40px}
+:focus-visible{outline:3px solid #5eead4;outline-offset:2px}

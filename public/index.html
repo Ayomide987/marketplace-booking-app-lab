@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>HomeHelp Ibadan — Marketplace Booking Lab</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="appbar">
+  <div>
+    <h1>HomeHelp Ibadan</h1>
+    <p>Marketplace booking lab · synthetic data</p>
+  </div>
+  <div class="role-toggle" role="tablist" aria-label="View as">
+    <button id="role-customer" class="active" type="button">Customer</button>
+    <button id="role-provider" type="button">Provider</button>
+  </div>
+</header>
+
+<div class="banner">Lab demo: every provider, booking and price (₦) is fictional. No real bookings or payments.</div>
+
+<main>
+  <section id="browse">
+    <div class="searchbox">
+      <input id="q" type="search" placeholder="Search plumber, cleaning, Bodija…" aria-label="Search providers">
+      <div class="filters">
+        <select id="category" aria-label="Category"><option value="">All services</option></select>
+        <select id="area" aria-label="Area"><option value="">All areas</option></select>
+        <select id="sort" aria-label="Sort">
+          <option value="rating">Top rated</option>
+          <option value="price">Lowest price</option>
+          <option value="response">Fastest response</option>
+          <option value="jobs">Most jobs</option>
+        </select>
+      </div>
+      <label class="range">Max starting price <output id="maxprice-out">Any</output>
+        <input id="maxprice" type="range" min="8000" max="60000" step="2000" value="60000">
+      </label>
+    </div>
+    <p id="result-count" class="muted" aria-live="polite"></p>
+    <div id="providers" class="cards"></div>
+  </section>
+
+  <section id="detail" hidden>
+    <button id="back" class="linkbtn" type="button">← All providers</button>
+    <div id="detail-body"></div>
+    <h2>Choose a service</h2>
+    <div id="services" class="chips"></div>
+    <h2>Pick a day</h2>
+    <div id="days" class="chips"></div>
+    <h2>Available times</h2>
+    <div id="slots" class="chips"></div>
+    <form id="book-form">
+      <label>Your name <input id="bk-name" required value="Adaeze (demo customer)"></label>
+      <label>Address in Ibadan <input id="bk-address" placeholder="e.g. Bodija (synthetic)" required></label>
+      <label>Note for provider <textarea id="bk-note" rows="2" placeholder="Gate colour, parking, pets…"></textarea></label>
+      <p class="muted">Cancellation: free 24h+ before · 20% fee 12–24h · 50% fee 4–12h · 80% under 4h. Provider cancellation is always free.</p>
+      <button id="book-btn" class="primary" type="submit" disabled>Select a time to book</button>
+      <p id="book-msg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="bookings">
+    <h2 id="bookings-title">My bookings</h2>
+    <label id="provider-picker-wrap" hidden>Acting as provider
+      <select id="provider-picker"></select>
+    </label>
+    <div id="booking-list" class="cards"></div>
+  </section>
+</main>
+
+<footer>Lab project by Ayomide Titus Alonge, Ibadan · Double-booking prevention, state machine, cancellation fees and reviews enforced server-side.</footer>
+<script src="app.js"></script>
+</body>
+</html>
